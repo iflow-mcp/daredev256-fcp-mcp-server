@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fcp-mcp-server"
+name = "iflow-mcp_daredev256-fcp-mcp-server"
 version = "0.5.26"
 description = "MCP server for Final Cut Pro XML. 47 tools for timeline analysis, batch editing, QC, generation, multi-track support, and NLE export via Claude."
 readme = "README.md"
@@ -43,11 +43,11 @@ Repository = "https://github.com/DareDev256/fcp-mcp-server.git"
 Issues = "https://github.com/DareDev256/fcp-mcp-server/issues"
 
 [project.scripts]
-fcp-mcp-server = "server:main_sync"
+iflow-mcp_daredev256-fcp-mcp-server = "entry:main_sync"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["fcpxml*", "tools*"]
+include = ["fcpxml*", "tools*", "entry.py", "server.py"]
 
 [tool.black]
 line-length = 100
@@ -66,3 +66,6 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 asyncio_default_test_loop_scope = "function"
 testpaths = ["tests"]
+
+[tool.setuptools]
+py-modules = ["entry", "server"]
